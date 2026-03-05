@@ -1,92 +1,107 @@
-﻿import streamlit as st
+import streamlit as st
 import random
 
 # Konfigurasi Halaman
 st.set_page_config(page_title="Affiliate Content Engine Pro", layout="wide", page_icon="🎬")
 
-# --- DATABASE LOGIC DENGAN TARGET AUDIENCE ---
-def get_content(product_name, target_audience):
-    # Kamus sederhana untuk Inggris
-    translations = {"sepatu": "shoes", "tas": "bag", "botol": "water bottle", "lampu": "lamp", "hp": "smartphone"}
-    words = product_name.lower().split()
-    translated_name = " ".join([translations.get(w, w) for w in words])
+# --- ENGINE AI GRATIS (LOGIKA INTERNAL) ---
 
-    # 1. VISUAL PROMPTS (Disesuaikan dengan Target)
-    visual_styles = {
-        "Emak-Emak / Ibu Rumah Tangga": f"Clean bright kitchen background, practical usage of {translated_name}, soft daylight, realistic 4k.",
-        "Anak Muda / Gen Z": f"Vibrant neon colors, trendy room setup, aesthetic transitions of {translated_name}, fast paced, 4k resolution.",
-        "Profesional / Bapak-Bapak": f"Elegant dark office background, premium close up of {translated_name}, cinematic soft lighting, 8k detail."
+def translate_and_optimize(product_name):
+    """Simulasi AI Translator sederhana untuk keyword produk"""
+    dictionary = {
+        "sepatu": "shoes", "tas": "bag", "botol": "water bottle", 
+        "lampu": "lamp", "hp": "smartphone", "baju": "shirt",
+        "meja": "table", "kursi": "chair", "skincare": "cosmetic bottle"
     }
-    
-    selected_visual = visual_styles.get(target_audience)
+    words = product_name.lower().split()
+    return " ".join([dictionary.get(w, w) for w in words])
 
-    # 2. TELEPROMPTER SCRIPTS (Disesuaikan dengan Gaya Bicara)
+def generate_all_content(product, target):
+    translated = translate_and_optimize(product)
+    
+    # 1. Visual Prompt Generator (Gaya Otomatis)
+    visual_templates = {
+        "Emak-Emak / Ibu Rumah Tangga": f"Close-up of {translated} in a clean bright Indonesian home kitchen, cinematic soft morning sunlight, 4k, high resolution, realistic textures.",
+        "Anak Muda / Gen Z": f"Aesthetic flatlay of {translated} with neon RGB lighting, urban bedroom background, trendy transitions, VHS grain filter, 4k, highly detailed.",
+        "Profesional / Bapak-Bapak": f"Minimalist executive desk setup with {translated}, dark moody lighting, premium leather and wood textures, 8k resolution, professional photography."
+    }
+
+    # 2. Teleprompter Generator (Hook, Solution, CTA + Humor)
+    # Kita buat database kalimat yang akan diacak oleh AI Engine kita
+    humor_list = [
+        "Dompet saya bilang jangan, tapi hati saya bilang CO sekarang!",
+        "Barang ini lebih setia daripada mantan kamu, suer deh.",
+        "Awas, liat video ini bisa menyebabkan keracunan belanja!"
+    ]
+    
     scripts = {
         "Emak-Emak / Ibu Rumah Tangga": {
-            "Hook": f"Bun, capek nggak sih liat rumah berantakan? Untung ada {product_name} ini!",
-            "Solution": f"Asli ini ngebantu banget, harganya juga gak bikin uang belanja kepotong banyak. Awet dan praktis!",
-            "CTA": "Beli sekarang Bun, mumpung lagi diskon. Cek keranjang kuning atau link di bio ya!"
+            "Hook": f"Bunda, rahasia rumah rapi tapi tetap hemat ya cuma pakai {product} ini!",
+            "Solution": f"Gak perlu mahal, yang penting fungsinya juara. Bikin tetangga pada nanya belinya di mana.",
+            "CTA": "Klik link di bio nomor 15 ya Bun sebelum promonya hangus!"
         },
         "Anak Muda / Gen Z": {
-            "Hook": f"Gak mau fomo kan? Barang yang lagi viral ini akhirnya restok lagi, spill {product_name} check!",
-            "Solution": f"Look-nya dapet banget, fungsional, dan pastinya bikin lo makin pede. No debat, ini must have item!",
-            "CTA": "Link ada di bio, jangan ampe nangis gara-gara keabisan lagi!"
+            "Hook": f"Sumpah ini racun banget! {random.choice(humor_list)}",
+            "Solution": f"Look-nya dapet, fungsionalitasnya gila. Cocok banget buat lo yang mau tampil beda.",
+            "CTA": "Link di bio, stok menipis, jangan ampe nangis!"
         },
         "Profesional / Bapak-Bapak": {
-            "Hook": f"Investasi terbaik untuk kenyamanan kerja Anda. Simak {product_name} yang satu ini.",
-            "Solution": f"Kualitas material premium dengan fungsi maksimal. Sangat mendukung produktivitas harian Anda.",
-            "CTA": "Dapatkan penawaran eksklusif hari ini melalui tautan di profil kami."
+            "Hook": f"Efisiensi adalah kunci. Tingkatkan performa harian Anda dengan {product}.",
+            "Solution": f"Material berkualitas tinggi dengan durabilitas yang sudah teruji untuk jangka panjang.",
+            "CTA": "Informasi pemesanan silakan klik tautan pada profil kami."
         }
     }
-    
-    # Tambahan Faktor Lucu (Opsional/Random)
-    if random.random() > 0.5:
-        scripts[target_audience]["Hook"] = f"Tadi niatnya cuma scroll, eh malah ketemu {product_name}. Dompet: 'Tolong jangan lagi!'"
 
-    return selected_visual, scripts[target_audience]
+    # 3. Music Recommendation Engine
+    music_styles = {
+        "Emak-Emak / Ibu Rumah Tangga": "🎶 Musik: Akustik Gitar Santai atau Bossa Nova",
+        "Anak Muda / Gen Z": "🎶 Musik: Lo-Fi Hip Hop atau Phonk yang lagi Trending",
+        "Profesional / Bapak-Bapak": "🎶 Musik: Piano Corporate atau Deep House Minimalist"
+    }
+
+    return visual_templates[target], scripts[target], music_styles[target]
 
 # --- UI STREAMLIT ---
-st.title("🎬 Affiliate Content Engine Pro")
-st.markdown("Automasi konten Affiliate: **Prompt Video AI** + **Naskah Voiceover** sesuai Target!")
+st.title("🎬 AI Affiliate Content Engine (Gratis)")
+st.markdown("Generate semua kebutuhan konten promosi tanpa API Key!")
 
-# Baris Input
 col_in1, col_in2 = st.columns([2, 1])
 with col_in1:
-    product_input = st.text_input("Nama Produk:", placeholder="Contoh: Lampu Tidur Proyeksi")
+    product_name = st.text_input("Nama Produk (Indo):", placeholder="Misal: Lampu Belajar Minimalis")
 with col_in2:
-    target_input = st.selectbox("Target Audience:", 
-                                ["Emak-Emak / Ibu Rumah Tangga", "Anak Muda / Gen Z", "Profesional / Bapak-Bapak"])
+    target_audience = st.selectbox("Siapa Target Penontonnya?", 
+                                    ["Emak-Emak / Ibu Rumah Tangga", "Anak Muda / Gen Z", "Profesional / Bapak-Bapak"])
 
-if product_input:
-    visual_prompt, script_data = get_content(product_input, target_input)
+if product_name:
+    visual, script, music = generate_all_content(product_name, target_audience)
     
     st.divider()
-    col1, col2 = st.columns(2)
     
-    with col1:
-        st.subheader("🖼️ AI Visual Prompt")
-        st.caption(f"Gaya: {target_input}")
-        st.code(visual_prompt, language="text")
-        st.info("💡 Copy ke Kling AI / Luma AI untuk bikin videonya.")
-                
-    with col2:
-        st.subheader("🎤 Teleprompter Voiceover")
-        st.success("Gunakan teks ini untuk dubbing atau AI Voice.")
+    # Baris Hasil
+    c1, c2, c3 = st.columns(3)
+    
+    with c1:
+        st.subheader("🖼️ Video Prompt")
+        st.info("Masukkan ke Kling AI / Luma")
+        st.code(visual, language="text")
         
-        full_text = f"{script_data['Hook']}\n\n{script_data['Solution']}\n\n{script_data['CTA']}"
-        st.text_area("Script Lengkap:", full_text, height=200)
+    with c2:
+        st.subheader("🎤 Teleprompter")
+        st.success("Baca naskah ini")
+        st.write(f"**Hook:** {script['Hook']}")
+        st.write(f"**Solution:** {script['Solution']}")
+        st.write(f"**CTA:** {script['CTA']}")
         
-        with st.expander("Lihat Struktur Naskah"):
-            st.write(f"🪝 **Hook:** {script_data['Hook']}")
-            st.write(f"💡 **Solution:** {script_data['Solution']}")
-            st.write(f"📣 **CTA:** {script_data['CTA']}")
+    with c3:
+        st.subheader("🎵 Background Musik")
+        st.warning("Cari di CapCut/TikTok")
+        st.write(music)
+        st.markdown("---")
+        st.write("**Mood Video:**")
+        st.caption("Bright & Warm" if "Ibu" in target_audience else "Cool & Moody")
 
-# --- FOOTER ---
-st.sidebar.markdown(f"""
-### 📊 Strategi {target_input.split(' / ')[0]}
-- **Platform:** TikTok/Reels
-- **Tone:** {'Ramah & Informatif' if 'Ibu' in target_input else 'To the point' if 'Bapak' in target_input else 'Energetik'}
-- **Music Recommendation:** {'Lagu Viral Remix' if 'Muda' in target_input else 'Lagu Akustik Santai'}
-""")
-
-
+# --- SIDEBAR TIPS ---
+st.sidebar.header("🚀 Tips Cuan Affiliate")
+st.sidebar.write("- Gunakan Voiceover asli (suara kamu) agar lebih dipercaya penonton.")
+st.sidebar.write("- Video AI jangan terlalu panjang, cukup 5-10 detik saja.")
+st.sidebar.write("- Balas komentar penonton agar video kamu makin viral!")
