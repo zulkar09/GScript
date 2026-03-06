@@ -4,9 +4,8 @@ import random
 # Konfigurasi Halaman
 st.set_page_config(page_title="Affiliate Content Engine", layout="wide", page_icon="🎬")
 
-# --- DATABASE VARIASI (KAMU BISA TAMBAH SENDIRI DI SINI) ---
+# --- DATABASE VARIASI ---
 
-# Koleksi Humor (Tambah baris baru di dalam kurung siku untuk variasi)
 humor_bank = [
     "Dompet saya bilang jangan, tapi hati saya bilang CO sekarang!",
     "Barang ini lebih setia daripada mantan kamu, suer deh.",
@@ -33,9 +32,8 @@ humor_bank = [
     "Kalau lagi murah gini, logika boleh libur dulu.",
     "Barang kecil, tapi efek bahagianya besar.",
     "Beli sekarang, mikirnya nanti."
-]
+] #
 
-# Koleksi Hook sesuai Target
 hooks_library = {
     "Emak-Emak / Ibu Rumah Tangga": [
         "Bun, rahasia rumah rapi tapi tetap hemat ya cuma pakai {product} ini!",
@@ -148,9 +146,9 @@ hooks_library = {
         "Jika Anda suka setup kerja yang rapi, ini layak dicoba.",
         "Bekerja dengan alat yang tepat membuat semuanya lebih efisien."
     ]
-}
+} #
 
-# ultra camera
+# Pustaka Visual yang baru saja kamu tambahkan (Dipisah agar bisa diacak)
 camera_movements = [
     "slow cinematic pan from left to right",
     "slow cinematic pan from right to left",
@@ -186,7 +184,7 @@ camera_movements = [
     "product emerging into frame with push motion",
     "cinematic reveal through foreground objects",
     "slow floating camera movement around product"
-]
+] #
 
 lighting_styles = [
     "soft studio lighting with balanced shadows",
@@ -224,7 +222,7 @@ lighting_styles = [
     "neutral shadowless product lighting",
     "luxury boutique style lighting",
     "subtle vignette lighting focus"
-]
+] #
 
 scene_backgrounds = [
     "modern minimalist desk setup",
@@ -262,59 +260,32 @@ scene_backgrounds = [
     "home organization shelf scene",
     "simple neutral gradient background",
     "soft carpet floor background"
-]
+] #
 
-# Koleksi Visual Prompt (AI Video)
-visual_styles = [
-    "cinematic slow motion, soft studio lighting, high resolution 4k",
-    "dynamic fast cuts, urban aesthetic, neon lighting, trendy vibe",
-    "minimalist clean background, rotating 360 view, sharp focus",
-    "lifestyle outdoor shot, golden hour sunlight, realistic texture",
-    "macro close-up, showing every detail, professional product photography",
-    "top-down flat lay composition, aesthetic arrangement, soft shadows",
-    "bright ecommerce studio lighting, pure white background, crisp detail",
-    "handheld natural vlog style, casual lifestyle feel, realistic movement",
-    "dramatic spotlight lighting, dark background, luxury product mood",
-    "clean tech review style, modern desk setup, sharp lighting",
-
-    "cozy home environment, warm ambient lighting, relaxed atmosphere",
-    "before and after transition shot, satisfying transformation style",
-    "smooth product spin animation, glossy reflection surface",
-    "overhead desk setup aesthetic, organized workspace vibe",
-    "high contrast studio lighting, premium commercial look",
-
-    "slow panning camera movement, cinematic product reveal",
-    "depth of field focus, blurred background bokeh effect",
-    "natural daylight by window, soft realistic shadows",
-    "modern minimalist product showcase, neutral color palette",
-    "trendy social media style, quick zoom transitions",
-    "clean infographic style product demo, simple visual explanation",
-    prompt = f"{product}, {camera}, {lighting}, {background}"
-]
-
-# Koleksi Musik
 music_library = [
     "🎶 Lofi Hip Hop - Chill & Relax",
     "🎶 Upbeat Pop - High Energy & Viral",
     "🎶 Acoustic Guitar - Warm & Family Vibes",
     "🎶 Deep House - Modern & Professional",
-    "🎶 Cinematic Piano - Elegant & Luxury",
-    "🎶 Indonesian Dangdut Remix - FYP Material"
-]
+    "🎶 Cinematic Piano - Elegant & Luxury"
+] #
 
 # --- LOGIKA GENERATOR ---
 
 def generate_full_content(product, target):
-    # Pilih secara acak
-    selected_visual = random.choice(visual_styles)
+    # INI RAHASIANYA: Kita acak setiap elemen visual secara terpisah
+    camera = random.choice(camera_movements)
+    lighting = random.choice(lighting_styles)
+    background = random.choice(scene_backgrounds)
+    
+    # Gabungkan menjadi satu prompt yang sangat detail
+    final_visual = f"{camera} of {product}, {lighting}, in a {background}, cinematic 4k, highly detailed."
+    
+    # Acak naskah
     selected_hook = random.choice(hooks_library[target])
     selected_humor = random.choice(humor_bank)
     selected_music = random.choice(music_library)
     
-    # Gabungkan Visual Prompt
-    final_visual = f"{selected_visual} featuring {product}, highly detailed, 8k."
-    
-    # Gabungkan Teleprompter
     teleprompter = {
         "Hook": selected_hook.format(product=product),
         "Humor": selected_humor,
@@ -325,8 +296,8 @@ def generate_full_content(product, target):
     return final_visual, teleprompter, selected_music
 
 # --- TAMPILAN APLIKASI ---
-st.title("🎬 Affiliate Engine")
-st.markdown("Klik tombol generate berulang kali untuk mendapatkan ide yang berbeda-beda!")
+st.title("🎬 Ultra Affiliate Engine")
+st.markdown("Klik tombol generate berulang kali untuk mendapatkan variasi visual dan naskah yang berbeda!")
 
 col_in1, col_in2 = st.columns([2, 1])
 with col_in1:
@@ -344,29 +315,15 @@ if st.button("🚀 Generate Variasi Konten", type="primary"):
         with c1:
             st.subheader("🖼️ Visual Prompt (Untuk AI Video)")
             st.code(v_prompt, language="text")
-            st.caption("Salin ke Kling/Luma AI. Tekan generate lagi untuk gaya visual berbeda.")
+            st.caption("Salin ke Kling/Luma AI. Setiap klik akan menghasilkan kombinasi kamera & lighting yang baru!")
             
             st.subheader("🎶 Musik Rekomendasi")
             st.warning(v_music)
             
         with c2:
             st.subheader("🎤 Teleprompter (Voiceover)")
-            # Gabungkan naskah agar enak dibaca
             naskah_lengkap = f"{t_script['Hook']}\n\n{t_script['Humor']}\n\n{t_script['Solution']}\n\n{t_script['CTA']}"
             st.text_area("Naskah:", naskah_lengkap, height=250)
             st.success("Baca naskah di atas dengan nada ceria!")
     else:
         st.warning("Masukkan nama produk dulu ya!")
-
-# --- FOOTER ---
-st.sidebar.markdown("""
-### 💡 Cara Menambah Variasi
-Untuk menambah variasi, kamu tinggal buka kode `app.py` dan tambahkan kalimat baru di dalam:
-1. `humor_bank`
-2. `hooks_library`
-3. `visual_styles`
-4. `music_library`
-
-Pastikan setiap kalimat baru diapit tanda kutip dan dipisah koma.
-""")
-
