@@ -4,104 +4,123 @@ import random
 # Konfigurasi Halaman
 st.set_page_config(page_title="Affiliate Content Engine Pro", layout="wide", page_icon="🎬")
 
-# --- ENGINE AI GRATIS (LOGIKA INTERNAL) ---
+# --- DATABASE VARIASI (KAMU BISA TAMBAH SENDIRI DI SINI) ---
 
-def translate_and_optimize(product_name):
-    """Simulasi AI Translator sederhana untuk keyword produk"""
-    dictionary = {
-        "sepatu": "shoes", "tas": "bag", "botol": "water bottle", 
-        "lampu": "lamp", "hp": "smartphone", "baju": "shirt",
-        "meja": "table", "kursi": "chair", "skincare": "cosmetic bottle"
-    }
-    words = product_name.lower().split()
-    return " ".join([dictionary.get(w, w) for w in words])
+# Koleksi Humor (Tambah baris baru di dalam kurung siku untuk variasi)
+humor_bank = [
+    "Dompet saya bilang jangan, tapi hati saya bilang CO sekarang!",
+    "Barang ini lebih setia daripada mantan kamu, suer deh.",
+    "Awas, liat video ini bisa menyebabkan keracunan belanja!",
+    "Self-reward gak harus nunggu gajian, yang penting barangnya lucu!",
+    "Barang ini kalau gak dibeli sekarang, besok pasti muncul di mimpi.",
+    "Beli satu buat diri sendiri, satu lagi buat alasan biar dapet promo gratis ongkir!"
+]
 
-def generate_all_content(product, target):
-    translated = translate_and_optimize(product)
-    
-    # 1. Visual Prompt Generator (Gaya Otomatis)
-    visual_templates = {
-        "Emak-Emak / Ibu Rumah Tangga": f"Close-up of {translated} in a clean bright Indonesian home kitchen, cinematic soft morning sunlight, 4k, high resolution, realistic textures.",
-        "Anak Muda / Gen Z": f"Aesthetic flatlay of {translated} with neon RGB lighting, urban bedroom background, trendy transitions, VHS grain filter, 4k, highly detailed.",
-        "Profesional / Bapak-Bapak": f"Minimalist executive desk setup with {translated}, dark moody lighting, premium leather and wood textures, 8k resolution, professional photography."
-    }
-
-    # 2. Teleprompter Generator (Hook, Solution, CTA + Humor)
-    # Kita buat database kalimat yang akan diacak oleh AI Engine kita
-    humor_list = [
-        "Dompet saya bilang jangan, tapi hati saya bilang CO sekarang!",
-        "Barang ini lebih setia daripada mantan kamu, suer deh.",
-        "Awas, liat video ini bisa menyebabkan keracunan belanja!"
+# Koleksi Hook sesuai Target
+hooks_library = {
+    "Emak-Emak / Ibu Rumah Tangga": [
+        "Bun, rahasia rumah rapi tapi tetap hemat ya cuma pakai {product} ini!",
+        "Solusi buat Bunda yang pengen sat-set di rumah, wajib punya {product}!",
+        "Gak perlu mahal buat bikin dapur estetik, kuncinya ada di barang satu ini Bun.",
+        "Tetangga pasti pada nanya nih belinya di mana kalau liat Bunda punya ini."
+    ],
+    "Anak Muda / Gen Z": [
+        "Sumpah ini racun banget! Gak kuat liat {product} se-aesthetic ini.",
+        "POV: Lo nemu barang yang bikin hidup lo 10x lebih mudah tapi tetep keren.",
+        "Gak fomo gak asik, barang viral {product} akhirnya restok lagi!",
+        "Definisi kecil-kecil cabe rawit, mungil tapi fungsinya gila banget."
+    ],
+    "Profesional / Bapak-Bapak": [
+        "Efisiensi adalah kunci. Tingkatkan performa harian Anda dengan {product}.",
+        "Investasi kecil untuk kenyamanan kerja jangka panjang.",
+        "Kualitas material premium yang bicara. Profesional wajib punya ini.",
+        "Upgrade setup meja kerja Anda agar makin produktif setiap hari."
     ]
+}
+
+# Koleksi Visual Prompt (AI Video)
+visual_styles = [
+    "cinematic slow motion, soft studio lighting, high resolution 4k",
+    "dynamic fast cuts, urban aesthetic, neon lighting, trendy vibe",
+    "minimalist clean background, rotating 360 view, sharp focus",
+    "lifestyle outdoor shot, golden hour sunlight, realistic texture",
+    "macro close-up, showing every detail, professional product photography"
+]
+
+# Koleksi Musik
+music_library = [
+    "🎶 Lofi Hip Hop - Chill & Relax",
+    "🎶 Upbeat Pop - High Energy & Viral",
+    "🎶 Acoustic Guitar - Warm & Family Vibes",
+    "🎶 Deep House - Modern & Professional",
+    "🎶 Cinematic Piano - Elegant & Luxury",
+    "🎶 Indonesian Dangdut Remix - FYP Material"
+]
+
+# --- LOGIKA GENERATOR ---
+
+def generate_full_content(product, target):
+    # Pilih secara acak
+    selected_visual = random.choice(visual_styles)
+    selected_hook = random.choice(hooks_library[target])
+    selected_humor = random.choice(humor_bank)
+    selected_music = random.choice(music_library)
     
-    scripts = {
-        "Emak-Emak / Ibu Rumah Tangga": {
-            "Hook": f"Bunda, rahasia rumah rapi tapi tetap hemat ya cuma pakai {product} ini!",
-            "Solution": f"Gak perlu mahal, yang penting fungsinya juara. Bikin tetangga pada nanya belinya di mana.",
-            "CTA": "Klik link di bio nomor 15 ya Bun sebelum promonya hangus!"
-        },
-        "Anak Muda / Gen Z": {
-            "Hook": f"Sumpah ini racun banget! {random.choice(humor_list)}",
-            "Solution": f"Look-nya dapet, fungsionalitasnya gila. Cocok banget buat lo yang mau tampil beda.",
-            "CTA": "Link di bio, stok menipis, jangan ampe nangis!"
-        },
-        "Profesional / Bapak-Bapak": {
-            "Hook": f"Efisiensi adalah kunci. Tingkatkan performa harian Anda dengan {product}.",
-            "Solution": f"Material berkualitas tinggi dengan durabilitas yang sudah teruji untuk jangka panjang.",
-            "CTA": "Informasi pemesanan silakan klik tautan pada profil kami."
-        }
+    # Gabungkan Visual Prompt
+    final_visual = f"{selected_visual} featuring {product}, highly detailed, 8k."
+    
+    # Gabungkan Teleprompter
+    teleprompter = {
+        "Hook": selected_hook.format(product=product),
+        "Humor": selected_humor,
+        "Solution": f"Fungsinya bener-bener membantu banget buat sehari-hari. Desain {product} ini juga beneran dipikirin banget.",
+        "CTA": "Cek link di bio nomor urut 77 atau keranjang kuning sekarang!"
     }
+    
+    return final_visual, teleprompter, selected_music
 
-    # 3. Music Recommendation Engine
-    music_styles = {
-        "Emak-Emak / Ibu Rumah Tangga": "🎶 Musik: Akustik Gitar Santai atau Bossa Nova",
-        "Anak Muda / Gen Z": "🎶 Musik: Lo-Fi Hip Hop atau Phonk yang lagi Trending",
-        "Profesional / Bapak-Bapak": "🎶 Musik: Piano Corporate atau Deep House Minimalist"
-    }
-
-    return visual_templates[target], scripts[target], music_styles[target]
-
-# --- UI STREAMLIT ---
-st.title("🎬 AI Affiliate Content Engine (Gratis)")
-st.markdown("Generate semua kebutuhan konten promosi tanpa API Key!")
+# --- TAMPILAN APLIKASI ---
+st.title("🎬 Ultra Affiliate Engine (Randomized)")
+st.markdown("Klik tombol generate berulang kali untuk mendapatkan ide yang berbeda-beda!")
 
 col_in1, col_in2 = st.columns([2, 1])
 with col_in1:
-    product_name = st.text_input("Nama Produk (Indo):", placeholder="Misal: Lampu Belajar Minimalis")
+    product_name = st.text_input("Nama Produk:", placeholder="Misal: Botol Minum 2 Liter")
 with col_in2:
-    target_audience = st.selectbox("Siapa Target Penontonnya?", 
-                                    ["Emak-Emak / Ibu Rumah Tangga", "Anak Muda / Gen Z", "Profesional / Bapak-Bapak"])
+    target_audience = st.selectbox("Target Penonton:", list(hooks_library.keys()))
 
-if product_name:
-    visual, script, music = generate_all_content(product_name, target_audience)
-    
-    st.divider()
-    
-    # Baris Hasil
-    c1, c2, c3 = st.columns(3)
-    
-    with c1:
-        st.subheader("🖼️ Video Prompt")
-        st.info("Masukkan ke Kling AI / Luma")
-        st.code(visual, language="text")
+if st.button("🚀 Generate Variasi Konten", type="primary"):
+    if product_name:
+        v_prompt, t_script, v_music = generate_full_content(product_name, target_audience)
         
-    with c2:
-        st.subheader("🎤 Teleprompter")
-        st.success("Baca naskah ini")
-        st.write(f"**Hook:** {script['Hook']}")
-        st.write(f"**Solution:** {script['Solution']}")
-        st.write(f"**CTA:** {script['CTA']}")
+        st.divider()
+        c1, c2 = st.columns(2)
         
-    with c3:
-        st.subheader("🎵 Background Musik")
-        st.warning("Cari di CapCut/TikTok")
-        st.write(music)
-        st.markdown("---")
-        st.write("**Mood Video:**")
-        st.caption("Bright & Warm" if "Ibu" in target_audience else "Cool & Moody")
+        with c1:
+            st.subheader("🖼️ Visual Prompt (Untuk AI Video)")
+            st.code(v_prompt, language="text")
+            st.caption("Salin ke Kling/Luma AI. Tekan generate lagi untuk gaya visual berbeda.")
+            
+            st.subheader("🎶 Musik Rekomendasi")
+            st.warning(v_music)
+            
+        with c2:
+            st.subheader("🎤 Teleprompter (Voiceover)")
+            # Gabungkan naskah agar enak dibaca
+            naskah_lengkap = f"{t_script['Hook']}\n\n{t_script['Humor']}\n\n{t_script['Solution']}\n\n{t_script['CTA']}"
+            st.text_area("Naskah:", naskah_lengkap, height=250)
+            st.success("Baca naskah di atas dengan nada ceria!")
+    else:
+        st.warning("Masukkan nama produk dulu ya!")
 
-# --- SIDEBAR TIPS ---
-st.sidebar.header("🚀 Tips Cuan Affiliate")
-st.sidebar.write("- Gunakan Voiceover asli (suara kamu) agar lebih dipercaya penonton.")
-st.sidebar.write("- Video AI jangan terlalu panjang, cukup 5-10 detik saja.")
-st.sidebar.write("- Balas komentar penonton agar video kamu makin viral!")
+# --- FOOTER ---
+st.sidebar.markdown("""
+### 💡 Cara Menambah Variasi
+Untuk menambah variasi, kamu tinggal buka kode `app.py` dan tambahkan kalimat baru di dalam:
+1. `humor_bank`
+2. `hooks_library`
+3. `visual_styles`
+4. `music_library`
+
+Pastikan setiap kalimat baru diapit tanda kutip dan dipisah koma.
+""")
